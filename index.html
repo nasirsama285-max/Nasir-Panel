@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NASIR PANEL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b18;color:white;font-family:Arial}
+header{padding:20px;background:#091a32;color:#36baff;font-size:24px;font-weight:bold;text-align:center;border-bottom:2px solid #168cff}
+.hero{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#102e56,#071326)}
+h1{color:#38baff}
+button{background:#087eea;color:white;border:0;padding:12px 20px;border-radius:8px;margin:5px}
+.card{background:#0c1c34;border:1px solid #168cff;border-radius:12px;padding:20px;margin:15px}
+.price{font-size:25px;color:#38baff;font-weight:bold}
+section{padding:10px}
+input{padding:12px;width:100%;margin:8px 0;background:#071326;color:white;border:1px solid #168cff;border-radius:7px}
+</style>
+</head>
+<body>
+<header>⚡ NASIR PANEL</header>
+
+<div class="hero">
+<h1>WELCOME TO NASIR PANEL</h1>
+<p>PREMIUM DIGITAL STORE</p>
+<button onclick="document.getElementById('store').scrollIntoView()">EXPLORE STORE</button>
+</div>
+
+<section id="store">
+<h2>OUR PRODUCTS</h2>
+<div id="products"></div>
+</section>
+
+<section>
+<div class="card">
+<h2>MY ACTIVATION KEYS</h2>
+<p>Purchased keys will appear here after verified payment.</p>
+</div>
+<div class="card">
+<h2>MY ORDERS</h2>
+<p>Your orders will appear here.</p>
+</div>
+<div class="card">
+<h2>SUPPORT</h2>
+<p>Contact our official support team.</p>
+</div>
+</section>
+
+<script>
+const plans=[
+{name:"Starter Key",price:99},
+{name:"7 Days Plan",price:149},
+{name:"30 Days Plan",price:299},
+{name:"90 Days Plan",price:599}
+];
+
+document.getElementById("products").innerHTML=plans.map(p=>`
+<div class="card">
+<h2>${p.name}</h2>
+<div class="price">₹${p.price}</div>
+<button onclick="alert('Checkout will be available after payment gateway setup.')">BUY NOW</button>
+</div>`).join("");
+</script>
+</body>
+</html>
